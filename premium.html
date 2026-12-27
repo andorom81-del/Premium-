@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подписка — САКУРА-ДО</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">САКУРА<span>・ДО</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="itinerary.html">Маршрут</a>
+      <span class="badge-plan" data-plan-badge>План: Ханами — бесплатно</span>
+    </nav>
+  </div>
+</header>
+
+<div class="hero small">
+  <h1>👑 Премиум-подписка</h1>
+  <p>Тайные локации, ранние входы и привилегии для группы из девяти. Базовый план «Ханами» всегда бесплатный.</p>
+</div>
+
+<section class="container">
+  <h2 class="section-title">Три уровня</h2>
+  <p class="section-sub">Выберите план — он мгновенно подставится в бюджет на главной</p>
+  <div class="grid">
+    <div class="card plan-card plan-hanami"><h3>🌸 Ханами</h3><div class="price">0 ₽</div><ul><li>✅ Полный маршрут по дням</li><li>✅ Все шесть храмов</li><li>✅ Калькулятор бюджета</li><li>✅ Советы и чек-лист</li></ul><button class="btn btn-outline" data-plan="hanami" style="width:100%">Выбрать (бесплатно)</button></div>
+    <div class="card plan-card plan-premium"><span class="pop">ХИТ У ГРУПП</span><h3>💖 Премиум</h3><div class="price">12 000 ₽/чел</div><ul><li>🔓 Тайные локации рассвета</li><li>🎟️ Ранний вход в Фусими Инари</li><li>🍵 Демо-код на чайную церемонию</li><li>✅ Всё из «Ханами»</li></ul><button class="btn btn-primary" data-plan="premium" style="width:100%">Подключить</button></div>
+    <div class="card plan-card plan-imperial"><h3>👑 Империал</h3><div class="price">35 000 ₽/чел</div><ul><li>🛏️ Рёкан с онсэном</li><li>🍱 Ужин кайсэки</li><li>🚐 Частный трансфер и гид</li><li>✅ Всё из «Премиума»</li></ul><button class="btn btn-outline" data-plan="imperial" style="width:100%">Подключить</button></div>
+  </div>
+  <div class="note">Оплата демонстрационная: деньги не списываются, карта не нужна — план включается прямо в браузере.</div>
+  <p style="text-align:center;margin-top:18px"><button class="btn btn-ghost" id="unsubscribeBtn" style="background:#ffe9f1;color:#c22a5e;border-color:#ffc2d8">Отключить подписку</button></p>
+</section>
+
+<section class="container secrets">
+  <h2 class="section-title">Тайные локации</h2>
+  <p class="section-sub">Открываются сразу после подключения подписки</p>
+  <div class="grid">
+    <div class="card secret secret-locked" data-required="premium"><span class="lock">🔒</span><h3>🌅 Точка рассвета №1</h3><p class="secret-text">Пагода Тюрейто у озера Кавагути: подъём в 4:40, автобус №85 от станции Кавагутико, первая площадка слева от ограды — Фудзи в раме из сакуры.</p></div>
+    <div class="card secret secret-locked" data-required="premium"><span class="lock">🔒</span><h3>🕊️ Тихий час Рёан-дзи</h3><p class="secret-text">Сад камней пустеет в 8:05 — идите к правой веранде у сосны, там сад виден целиком, а группы подходят только к 9:30.</p></div>
+    <div class="card secret secret-locked" data-required="premium"><span class="lock">🔒</span><h3>🍵 Чайный дом в Гионе</h3><p class="secret-text">Демо-код SAKURA-9 открывает бронь чайной церемонии на Камиситикэн-дори, 17:30, вторая калитка за каменной лестницей.</p></div>
+    <div class="card secret secret-locked" data-required="imperial"><span class="lock">🔒</span><h3>🧭 Приватный гид</h3><p class="secret-text">Только «Империал»: персональный гид-историк на весь день в Киото, маршрут «двенадцать святынь за один день» и заказ столиков по телефону отеля.</p></div>
+  </div>
+</section>
+
+<footer>
+  <strong>САКУРА・ДО</strong> — демо-сайт. Подписка демонстрационная: деньги не списываются.<br>
+  © 2027 · Сделано с 🌸 для девяти путешественников
+</footer>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modal">
+    <button class="close" id="modalClose">✕</button>
+    <div id="modalForm">
+      <h3 id="modalTitle">Подписка «Премиум»</h3>
+      <p id="modalPrice" style="color:var(--sakura);font-weight:700"></p>
+      <p style="color:var(--muted);font-size:.9rem">Демо-подключение: без оплаты и без карты.</p>
+      <input class="field" type="email" id="email" placeholder="Ваша почта">
+      <button class="btn btn-primary" id="subscribeBtn" style="width:100%">Подключить</button>
+    </div>
+    <div class="success" id="modalSuccess">
+      <div style="font-size:3rem">🎉</div>
+      <h3 id="successPlan">План активирован!</h3>
+      <p style="color:var(--muted)">Тайные локации открыты, бюджет на главной уже пересчитан. Приятного пути!</p>
+      <button class="btn btn-outline" onclick="closeModal()" style="margin-top:12px">Отлично</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
